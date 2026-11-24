@@ -184,8 +184,12 @@ def juyomon_rows(base):
 
     予約が空の行（問1〜11 と未予約127問）は取らない。
     """
-    mapping = os.path.join(base, "juyomon-mapping.csv")
-    variants = os.path.join(base, "juyomon-variants.csv")
+    # 2026-11-24 から台帳CSVは 002 物理重要問題集/台帳/ にある。旧配置（直下）も許す。
+    ledger_dir = os.path.join(base, "台帳")
+    if not os.path.isdir(ledger_dir):
+        ledger_dir = base
+    mapping = os.path.join(ledger_dir, "juyomon-mapping.csv")
+    variants = os.path.join(ledger_dir, "juyomon-variants.csv")
     if not os.path.exists(mapping):
         raise Abort(f"重問の台帳が見つかりません: {mapping}")
 
