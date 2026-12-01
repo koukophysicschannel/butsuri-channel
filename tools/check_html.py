@@ -474,6 +474,19 @@ def check_css_landmarks(rel, src):
     return problems
 
 
+# 分割動画（問82A・82B）の札は「〔A〕」「〔B〕」（全角の亀甲括弧つき）で出す。難易度の札
+# （「B」など）と見分けるため、括弧が落ちて素の「A」「B」に戻ると気づけない。
+# 札のあるページ（重問の2025・2026・2027）だけを見る。
+def check_split_badge(rel, src):
+    if not re.fullmatch(r"juyomon/20\d\d/index\.html", rel):
+        return []
+    problems = []
+    for needle in ('<span class="sp">〔A〕</span>', '<span class="ab mono">〔B〕</span>'):
+        if needle not in src:
+            problems.append(f"分割動画の札が無い、または括弧が付いていない（{needle} を探した）")
+    return problems
+
+
 # ── Service Worker の先読み一覧 ──────────────────────────────────────
 # sw.js は install 時に SHELL のURLを取りに行く。ここに書いたファイルを改名・削除
 # しても、SWは1件ずつ失敗を握りつぶす作りなので**何も言わずに欠けたまま動く**。
@@ -518,6 +531,7 @@ def check_file(path, rel=None):
     problems = check_nesting(masked)
     problems += check_landmarks(rel, masked, ids)
     problems += check_css_landmarks(rel, src)
+    problems += check_split_badge(rel, src)
     p, warnings = check_ids_and_anchors(src, masked, ids)
     problems += p
     problems += check_shorts_section(src, masked)

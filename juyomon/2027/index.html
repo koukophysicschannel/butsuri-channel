@@ -250,9 +250,8 @@
   /* 過去の年度版ページで、差し替え問の実データが無いことを示す空欄カード。
      data-state="prep" を共有するので枠・番号の色は↑と同じ。文言だけ違う。 */
   /* 分割動画（問82A・B）の本編行につく A・B の札 */
-  .sp{ display:inline-block; margin-left:6px; padding:0 6px; border-radius:4px;
-       font-size:11px; font-weight:700; color:var(--accent);
-       border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); }
+  /* 枠は付けない（難易度の札 .lv と紛れないよう、括弧つきの文字だけにする） */
+  .sp{ font-size:11px; font-weight:700; color:var(--accent); }
   .qdiff{ margin:0; font-size:12.5px; color:#68737d; }
 
   .none{ display:none; border:1.5px dashed var(--line); border-radius:14px;
@@ -1236,12 +1235,12 @@
       <span class="qn mono">83</span>
       <div class="qb">
         <h3><a class="stretch" href="https://www.youtube.com/watch?v=bCxAz0hhFjM" target="_blank" rel="noopener" title="水深が異なる境界での波の反射と屈折を調べる">水面波の反射と屈折</a></h3>
-        <p class="qm mono">16 東京大<span class="lv lv-B">B</span><span class="sp">A</span><span class="vn">動画では問82A</span></p>
+        <p class="qm mono">16 東京大<span class="lv lv-B">B</span><span class="sp">〔A〕</span><span class="vn">動画では問82A</span></p>
       </div>
       <span class="st"></span>
     </div>
     <div class="qrow qa" data-state="sched" data-pub="2026-12-02T18:00:00+09:00" data-url="https://www.youtube.com/watch?v=sDNU9DIbfW4">
-      <span class="ab mono">B</span>
+      <span class="ab mono">〔B〕</span>
       <a class="stretch ag" href="https://www.youtube.com/watch?v=sDNU9DIbfW4" target="_blank" rel="noopener">水面波の反射と屈折 <span class="vn">動画では問82B</span></a>
       <span class="st"></span>
     </div>
