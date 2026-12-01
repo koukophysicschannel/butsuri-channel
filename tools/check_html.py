@@ -91,7 +91,7 @@ LANDMARKS = {
             "q": 163,       # 1問1枚のカード
             "qmain": 163,   # 本編の行
             "qa": 2,        # 別解の行（問25(7)・問26・問36。増える分には通る）
-            "sp": 1,        # 分割動画（問82A・B）のAの札。B の行は qa に数える
+            "qsp": 2,       # 分割動画（問82A・B）の札の行（〔A〕〔B〕の2行。qa にも数える）
             "fs": 6,        # 分野セクション（力学・熱力学・波動・電磁気・原子・考察）
             "none": 6,      # 各分野の「該当なし」表示
             "yswitch": 1,   # 年度の切り替え
@@ -110,7 +110,7 @@ LANDMARKS = {
             "q": 163,      # 1問1枚のカード
             "qmain": 163,  # 本編の行(カード1枚に必ず1行)
             "qa": 2,       # 別解の行(問25(7)と問26。増える分には通る)
-            "sp": 1,       # 分割動画（問82A・B）のAの札。2025・2026ページにもある
+            "qsp": 2,      # 分割動画（問82A・B）の札の行（〔A〕〔B〕の2行）。2025・2026ページにもある
             "fs": 6,       # 分野セクション
             "none": 6,     # 各分野の「該当なし」表示
             "yswitch": 1,  # 「2027版｜2026版｜2025版」の年度切り替えタブ
@@ -474,16 +474,18 @@ def check_css_landmarks(rel, src):
     return problems
 
 
-# 分割動画（問82A・82B）の札は「〔A〕」「〔B〕」（全角の亀甲括弧つき）で出す。難易度の札
-# （「B」など）と見分けるため、括弧が落ちて素の「A」「B」に戻ると気づけない。
-# 札のあるページ（重問の2025・2026・2027）だけを見る。
+# 分割動画（問82A・82B）は4段：本編の行（番号・問題名＋出典・難易度。公開日は出さない）の下に、
+# 札つきの行〔A〕〔B〕（札・問題名・右端の公開日）を同じ形で並べる。札は全角の亀甲括弧つきで、
+# 難易度の札（「B」など）と見分ける。括弧が落ちる／本編の行の qsplit が消える（公開日が二重に出る）
+# と気づけないので、札のあるページ（重問の2025・2026・2027）だけを見る。
 def check_split_badge(rel, src):
     if not re.fullmatch(r"juyomon/20\d\d/index\.html", rel):
         return []
     problems = []
-    for needle in ('<span class="sp">〔A〕</span>', '<span class="ab mono">〔B〕</span>'):
+    for needle in ('<span class="ab mono">〔A〕</span>', '<span class="ab mono">〔B〕</span>',
+                   'class="qrow qmain qsplit"'):
         if needle not in src:
-            problems.append(f"分割動画の札が無い、または括弧が付いていない（{needle} を探した）")
+            problems.append(f"分割動画の札・行が無い、または括弧が付いていない（{needle} を探した）")
     return problems
 
 
