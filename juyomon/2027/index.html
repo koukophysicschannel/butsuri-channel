@@ -249,6 +249,10 @@
   .q[data-state="prep"] .qn{ color:#6d7883; background:#1c242c; }
   /* 過去の年度版ページで、差し替え問の実データが無いことを示す空欄カード。
      data-state="prep" を共有するので枠・番号の色は↑と同じ。文言だけ違う。 */
+  /* 分割動画（問82A・B）の本編行につく A・B の札 */
+  .sp{ display:inline-block; margin-left:6px; padding:0 6px; border-radius:4px;
+       font-size:11px; font-weight:700; color:var(--accent);
+       border:1px solid color-mix(in srgb,var(--accent) 40%,transparent); }
   .qdiff{ margin:0; font-size:12.5px; color:#68737d; }
 
   .none{ display:none; border:1.5px dashed var(--line); border-radius:14px;
@@ -334,10 +338,10 @@
       <div class="stats">
         <div class="stat s-all"><b>163</b><span>収録問題</span></div>
         <div class="stat s-live"><b id="nLive">11</b><span>公開済み</span></div>
-        <div class="stat s-sched"><b id="nSched">66</b><span>公開予定</span></div>
-        <div class="stat s-prep"><b id="nPrep">86</b><span>準備中</span></div>
+        <div class="stat s-sched"><b id="nSched">67</b><span>公開予定</span></div>
+        <div class="stat s-prep"><b id="nPrep">85</b><span>準備中</span></div>
       </div>
-      <div class="bar"><span style="flex:11" class="b-live"></span><span style="flex:66" class="b-sched"></span><span style="flex:86" class="b-prep"></span></div>
+      <div class="bar"><span style="flex:11" class="b-live"></span><span style="flex:67" class="b-sched"></span><span style="flex:85" class="b-prep"></span></div>
     </div>
 
     <aside class="yearnote">
@@ -1185,7 +1189,7 @@
     <h2><span class="fd"></span>波動</h2>
     <span class="fc mono">0 / 22 公開</span>
   </div>
-  <div class="bar"><span style="flex:0" class="b-live"></span><span style="flex:4" class="b-sched"></span><span style="flex:18" class="b-prep"></span></div>
+  <div class="bar"><span style="flex:0" class="b-live"></span><span style="flex:5" class="b-sched"></span><span style="flex:17" class="b-prep"></span></div>
   <div class="qgrid">
   <article class="q" id="q79" data-cat="wave" data-state="sched">
     <div class="qrow qmain" data-state="sched" data-pub="2026-11-27T18:00:00+09:00" data-url="https://www.youtube.com/watch?v=6XMA5vSLTk8">
@@ -1227,13 +1231,18 @@
       <span class="st"></span>
     </div>
   </article>
-  <article class="q" id="q83" data-cat="wave" data-state="prep">
-    <div class="qrow qmain" data-state="prep">
+  <article class="q" id="q83" data-cat="wave" data-state="sched">
+    <div class="qrow qmain" data-state="sched" data-pub="2026-12-01T18:00:00+09:00" data-url="https://www.youtube.com/watch?v=bCxAz0hhFjM">
       <span class="qn mono">83</span>
       <div class="qb">
-        <h3><a class="stretch" href="#" target="_blank" rel="noopener" title="水深が異なる境界での波の反射と屈折を調べる">水面波の反射と屈折</a></h3>
-        <p class="qm mono">16 東京大<span class="lv lv-B">B</span><span class="vn">動画では問82</span></p>
+        <h3><a class="stretch" href="https://www.youtube.com/watch?v=bCxAz0hhFjM" target="_blank" rel="noopener" title="水深が異なる境界での波の反射と屈折を調べる">水面波の反射と屈折</a></h3>
+        <p class="qm mono">16 東京大<span class="lv lv-B">B</span><span class="sp">A</span><span class="vn">動画では問82A</span></p>
       </div>
+      <span class="st"></span>
+    </div>
+    <div class="qrow qa" data-state="sched" data-pub="2026-12-02T18:00:00+09:00" data-url="https://www.youtube.com/watch?v=sDNU9DIbfW4">
+      <span class="ab mono">B</span>
+      <a class="stretch ag" href="https://www.youtube.com/watch?v=sDNU9DIbfW4" target="_blank" rel="noopener">水面波の反射と屈折 <span class="vn">動画では問82B</span></a>
       <span class="st"></span>
     </div>
   </article>
